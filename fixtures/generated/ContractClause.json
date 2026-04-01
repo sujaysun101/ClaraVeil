@@ -1,0 +1,222 @@
+[
+  {
+    "clauseId": "FAR-52.204-21",
+    "clauseNumber": "52.204-21",
+    "clauseFamily": "FAR",
+    "clauseTitle": "Basic Safeguarding of Covered Contractor Information Systems",
+    "obligationSummary": "Maintain basic safeguards for FCI on covered systems.",
+    "evidenceRequired": "System security plan, account controls, access logs, incident handling procedures.",
+    "renewalFrequency": "Continuous",
+    "isFlowDown": true,
+    "riskLevel": "High"
+  },
+  {
+    "clauseId": "FAR-52.204-23",
+    "clauseNumber": "52.204-23",
+    "clauseFamily": "FAR",
+    "clauseTitle": "Prohibition on Contracting for Hardware, Software, and Services Developed or Provided by Kaspersky Lab and Other Covered Entities",
+    "obligationSummary": "Prevent prohibited technology use in the performance environment.",
+    "evidenceRequired": "Approved software inventory, blocked application policy, attestation records.",
+    "renewalFrequency": "Continuous",
+    "isFlowDown": false,
+    "riskLevel": "Medium"
+  },
+  {
+    "clauseId": "DFARS-252.204-7012",
+    "clauseNumber": "252.204-7012",
+    "clauseFamily": "DFARS",
+    "clauseTitle": "Safeguarding Covered Defense Information and Cyber Incident Reporting",
+    "obligationSummary": "Protect CDI and report cyber incidents within required timelines.",
+    "evidenceRequired": "Incident response plan, SIEM records, boundary diagrams, reporting workflow.",
+    "renewalFrequency": "Continuous",
+    "isFlowDown": true,
+    "riskLevel": "Critical"
+  },
+  {
+    "clauseId": "DFARS-252.204-7019",
+    "clauseNumber": "252.204-7019",
+    "clauseFamily": "DFARS",
+    "clauseTitle": "Notice of NIST SP 800-171 DoD Assessment Requirements",
+    "obligationSummary": "Maintain and affirm a current NIST SP 800-171 assessment score in SPRS.",
+    "evidenceRequired": "Assessment package, SPRS affirmation evidence, SSP and POA&M.",
+    "renewalFrequency": "Annual",
+    "isFlowDown": false,
+    "riskLevel": "Critical"
+  },
+  {
+    "clauseId": "DFARS-252.204-7020",
+    "clauseNumber": "252.204-7020",
+    "clauseFamily": "DFARS",
+    "clauseTitle": "NIST SP 800-171 DoD Assessment Requirements",
+    "obligationSummary": "Provide DoD access and maintain assessment artifacts supporting SPRS scores.",
+    "evidenceRequired": "Assessment artifacts, evidence binder, enclave boundary documentation.",
+    "renewalFrequency": "Per-contract",
+    "isFlowDown": false,
+    "riskLevel": "High"
+  },
+  {
+    "clauseId": "DFARS-252.204-7021",
+    "clauseNumber": "252.204-7021",
+    "clauseFamily": "DFARS",
+    "clauseTitle": "Cybersecurity Maturity Model Certification Requirements",
+    "obligationSummary": "Maintain the required CMMC status throughout contract performance and flow down the requirement when applicable.",
+    "evidenceRequired": "C3PAO certificate, affirmation records, POA&M tracker, subcontractor notices.",
+    "renewalFrequency": "Continuous",
+    "isFlowDown": true,
+    "riskLevel": "Critical"
+  },
+  {
+    "clauseId": "DFARS-252.239-7010",
+    "clauseNumber": "252.239-7010",
+    "clauseFamily": "DFARS",
+    "clauseTitle": "Cloud Computing Services",
+    "obligationSummary": "Meet DoD cloud security and incident coordination conditions.",
+    "evidenceRequired": "Cloud architecture package, incident response contacts, authorization boundary records.",
+    "renewalFrequency": "Continuous",
+    "isFlowDown": false,
+    "riskLevel": "High"
+  },
+  {
+    "clauseId": "FAR-52.227-14",
+    "clauseNumber": "52.227-14",
+    "clauseFamily": "FAR",
+    "clauseTitle": "Rights in Data - General",
+    "obligationSummary": "Control and mark technical data rights correctly.",
+    "evidenceRequired": "Data rights matrix, marking procedures, delivery logs.",
+    "renewalFrequency": "Per-contract",
+    "isFlowDown": false,
+    "riskLevel": "Medium"
+  },
+  {
+    "clauseId": "FAR-52.203-13",
+    "clauseNumber": "52.203-13",
+    "clauseFamily": "FAR",
+    "clauseTitle": "Contractor Code of Business Ethics and Conduct",
+    "obligationSummary": "Maintain a business ethics program and internal controls.",
+    "evidenceRequired": "Code of conduct, hotline evidence, training logs, investigation process.",
+    "renewalFrequency": "Annual",
+    "isFlowDown": false,
+    "riskLevel": "Medium"
+  },
+  {
+    "clauseId": "FAR-52.219-8",
+    "clauseNumber": "52.219-8",
+    "clauseFamily": "FAR",
+    "clauseTitle": "Utilization of Small Business Concerns",
+    "obligationSummary": "Provide fair subcontracting opportunities to small businesses.",
+    "evidenceRequired": "Subcontracting outreach records, sourcing logs, policy statement.",
+    "renewalFrequency": "Per-contract",
+    "isFlowDown": false,
+    "riskLevel": "Low"
+  },
+  {
+    "clauseId": "FAR-52.222-50",
+    "clauseNumber": "52.222-50",
+    "clauseFamily": "FAR",
+    "clauseTitle": "Combating Trafficking in Persons",
+    "obligationSummary": "Prevent trafficking in persons in company operations and supply chain.",
+    "evidenceRequired": "Policy, training completion records, certifications.",
+    "renewalFrequency": "Annual",
+    "isFlowDown": false,
+    "riskLevel": "High"
+  },
+  {
+    "clauseId": "FAR-52.215-2",
+    "clauseNumber": "52.215-2",
+    "clauseFamily": "FAR",
+    "clauseTitle": "Audit and Records - Negotiation",
+    "obligationSummary": "Maintain records for audit and make them available when required.",
+    "evidenceRequired": "Retention schedule, audit log, document repository controls.",
+    "renewalFrequency": "Continuous",
+    "isFlowDown": false,
+    "riskLevel": "Medium"
+  },
+  {
+    "clauseId": "FAR-52.204-25",
+    "clauseNumber": "52.204-25",
+    "clauseFamily": "FAR",
+    "clauseTitle": "Prohibition on Contracting for Certain Telecommunications and Video Surveillance Services or Equipment",
+    "obligationSummary": "Restrict covered telecom equipment in performance environments.",
+    "evidenceRequired": "Asset inventory, supplier certifications, procurement controls.",
+    "renewalFrequency": "Continuous",
+    "isFlowDown": false,
+    "riskLevel": "High"
+  },
+  {
+    "clauseId": "DFARS-252.204-7008",
+    "clauseNumber": "252.204-7008",
+    "clauseFamily": "DFARS",
+    "clauseTitle": "Compliance with Safeguarding Covered Defense Information Controls",
+    "obligationSummary": "Represent implementation of required security controls for CDI.",
+    "evidenceRequired": "SSP, control implementation evidence, assessment crosswalk.",
+    "renewalFrequency": "Continuous",
+    "isFlowDown": false,
+    "riskLevel": "High"
+  },
+  {
+    "clauseId": "DFARS-252.204-7015",
+    "clauseNumber": "252.204-7015",
+    "clauseFamily": "DFARS",
+    "clauseTitle": "Notice of Authorized Disclosure of Information for Litigation Support",
+    "obligationSummary": "Manage litigation support disclosures under authorized procedures.",
+    "evidenceRequired": "Disclosure approval process, legal hold documentation.",
+    "renewalFrequency": "Per-contract",
+    "isFlowDown": false,
+    "riskLevel": "Low"
+  },
+  {
+    "clauseId": "DFARS-252.204-7018",
+    "clauseNumber": "252.204-7018",
+    "clauseFamily": "DFARS",
+    "clauseTitle": "Prohibition on the Acquisition of Covered Defense Telecommunications Equipment or Services",
+    "obligationSummary": "Prevent use of covered defense telecom equipment.",
+    "evidenceRequired": "Supply chain attestations, asset scans, procurement approvals.",
+    "renewalFrequency": "Continuous",
+    "isFlowDown": false,
+    "riskLevel": "High"
+  },
+  {
+    "clauseId": "DFARS-252.225-7048",
+    "clauseNumber": "252.225-7048",
+    "clauseFamily": "DFARS",
+    "clauseTitle": "Export-Controlled Items",
+    "obligationSummary": "Control export-restricted items and technical data.",
+    "evidenceRequired": "Export compliance policy, ITAR/EAR screening logs.",
+    "renewalFrequency": "Continuous",
+    "isFlowDown": false,
+    "riskLevel": "High"
+  },
+  {
+    "clauseId": "FAR-52.204-26",
+    "clauseNumber": "52.204-26",
+    "clauseFamily": "FAR",
+    "clauseTitle": "Covered Telecommunications Equipment or Services-Representation",
+    "obligationSummary": "Represent telecom compliance during proposal and performance.",
+    "evidenceRequired": "Representation records, supplier verification evidence.",
+    "renewalFrequency": "Per-contract",
+    "isFlowDown": false,
+    "riskLevel": "Medium"
+  },
+  {
+    "clauseId": "FAR-52.246-2",
+    "clauseNumber": "52.246-2",
+    "clauseFamily": "FAR",
+    "clauseTitle": "Inspection of Supplies - Fixed-Price",
+    "obligationSummary": "Maintain quality records supporting product conformity.",
+    "evidenceRequired": "Inspection plans, NCR logs, corrective actions.",
+    "renewalFrequency": "Continuous",
+    "isFlowDown": false,
+    "riskLevel": "Medium"
+  },
+  {
+    "clauseId": "CMMC-2.0-L2",
+    "clauseNumber": "2.0 Level 2",
+    "clauseFamily": "CMMC",
+    "clauseTitle": "CMMC 2.0 Level 2 Practices",
+    "obligationSummary": "Implement and sustain the 110 security requirements aligned to NIST SP 800-171.",
+    "evidenceRequired": "Certification report, SSP, POA&M, control evidence.",
+    "renewalFrequency": "Continuous",
+    "isFlowDown": true,
+    "riskLevel": "Critical"
+  }
+]

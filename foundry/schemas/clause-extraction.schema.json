@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClauseExtractionRows",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "clauseNumber",
+      "clauseTitle",
+      "obligationText",
+      "dueDate",
+      "hasFlowdown"
+    ],
+    "properties": {
+      "clauseNumber": { "type": "string" },
+      "clauseTitle": { "type": "string" },
+      "obligationText": { "type": "string" },
+      "dueDate": {
+        "type": ["string", "null"],
+        "description": "ISO date or null if not explicitly stated"
+      },
+      "hasFlowdown": { "type": "boolean" }
+    }
+  }
+}
+

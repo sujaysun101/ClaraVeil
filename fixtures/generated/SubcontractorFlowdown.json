@@ -1,0 +1,52 @@
+[
+  {
+    "flowdownId": "FLOW-001",
+    "contractNumber": "W56HZV-25-D-0142",
+    "subcontractorName": "Blue Ridge Sustainment LLC",
+    "subcontractorSAMUEI": "ABC123ARMY001",
+    "cmmcLevelRequired": 2,
+    "flowdownClauses": "FAR-52.204-21,DFARS-252.204-7021",
+    "verificationStatus": "Pending",
+    "lastVerificationDate": "2026-03-18"
+  },
+  {
+    "flowdownId": "FLOW-002",
+    "contractNumber": "N00024-25-C-4418",
+    "subcontractorName": "Atlantic Hull Systems",
+    "subcontractorSAMUEI": "NAVYSHIPYARD02",
+    "cmmcLevelRequired": 2,
+    "flowdownClauses": "FAR-52.204-21,DFARS-252.204-7012,DFARS-252.204-7021",
+    "verificationStatus": "Failed",
+    "lastVerificationDate": "2026-03-26"
+  },
+  {
+    "flowdownId": "FLOW-003",
+    "contractNumber": "N00024-25-C-4418",
+    "subcontractorName": "PierPoint Coatings",
+    "subcontractorSAMUEI": "NAVYCOATINGS3",
+    "cmmcLevelRequired": 1,
+    "flowdownClauses": "FAR-52.204-21",
+    "verificationStatus": "Pending",
+    "lastVerificationDate": "2026-03-22"
+  },
+  {
+    "flowdownId": "FLOW-004",
+    "contractNumber": "FA8750-25-F-9007",
+    "subcontractorName": "Vector Mission Apps",
+    "subcontractorSAMUEI": "AFSOFTWARE004",
+    "cmmcLevelRequired": 3,
+    "flowdownClauses": "DFARS-252.204-7012,DFARS-252.204-7021,CMMC-2.0-L2",
+    "verificationStatus": "Verified",
+    "lastVerificationDate": "2026-03-12"
+  },
+  {
+    "flowdownId": "FLOW-005",
+    "contractNumber": "70B06C25C0001007",
+    "subcontractorName": "BorderSight Sensors",
+    "subcontractorSAMUEI": "DHSBORDER005",
+    "cmmcLevelRequired": 1,
+    "flowdownClauses": "FAR-52.204-21",
+    "verificationStatus": "Verified",
+    "lastVerificationDate": "2026-02-28"
+  }
+]

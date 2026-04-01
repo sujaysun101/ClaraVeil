@@ -1,0 +1,21 @@
+[
+  {
+    "clauseNumber": "FAR 52.204-21",
+    "clauseTitle": "Basic Safeguarding of Covered Contractor Information Systems",
+    "obligationText": "The Contractor shall apply the basic safeguarding requirements and procedures in this clause to covered contractor information systems.",
+    "dueDate": null,
+    "hasFlowdown": true,
+    "sourceDocumentRid": "ri.mediaproxy.main.media-item.sample-contract",
+    "contractNumber": "HR0011-25-C-1001"
+  },
+  {
+    "clauseNumber": "DFARS 252.204-7021",
+    "clauseTitle": "Cybersecurity Maturity Model Certification Requirements",
+    "obligationText": "The Contractor shall have the required CMMC level at time of award and maintain the required CMMC level for the duration of the contract.",
+    "dueDate": "2026-11-10",
+    "hasFlowdown": true,
+    "sourceDocumentRid": "ri.mediaproxy.main.media-item.sample-contract",
+    "contractNumber": "W56HZV-25-D-0142"
+  }
+]
+

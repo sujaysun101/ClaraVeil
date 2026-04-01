@@ -1,0 +1,171 @@
+functions:
+  - name: analyzeComplianceGap
+    inputType: ComplianceObligation
+    outputType: string
+    onCompletion:
+      updateField: ComplianceObligation.notes
+    guardrails:
+      - Cite the clause number or clauseId in the response.
+      - Use the exact section headers RISK ASSESSMENT, EVIDENCE NEEDED, ACTION ITEMS, REGULATORY CONTEXT.
+      - Do not claim evidence exists unless it is explicitly present in the input.
+      - If dueDate is missing, say "No explicit due date identified in source data."
+    prompt: |
+      You are a DoD compliance expert specializing in FAR, DFARS, and CMMC 2.0.
+
+      Contract: {obligation.contractNumber}
+      Clause: {obligation.clauseId} — {linked ContractClause.clauseTitle}
+      Obligation: {obligation.obligationText}
+      Current Status: {obligation.status}
+      Due Date: {obligation.dueDate}
+
+      Analyze this compliance obligation and provide:
+      1. RISK ASSESSMENT: Is this obligation currently met, at risk, or non-compliant? (2 sentences)
+      2. EVIDENCE NEEDED: What specific documentation, policies, or controls must exist to prove compliance?
+      3. ACTION ITEMS: List the 3 most important immediate steps the contractor should take.
+      4. REGULATORY CONTEXT: What are the False Claims Act or contract termination risks if this is not addressed?
+
+      Be specific, direct, and use plain English. Avoid generic boilerplate.
+    evals:
+      - name: compliant-fci-safeguarding
+        input:
+          contractNumber: DARPA-BAA-25-1001
+          clauseId: FAR-52.204-21
+          status: Compliant
+          dueDate: 2026-02-15
+          obligationText: Maintain basic safeguarding controls for Federal Contract Information on covered systems.
+        expects:
+          - includes all four section headers
+          - references FAR-52.204-21
+          - does not label compliant state as non-compliant
+      - name: conditional-cmmc-risk
+        input:
+          contractNumber: W56HZV-25-D-0142
+          clauseId: DFARS-252.204-7021
+          status: At Risk
+          dueDate: 2026-05-20
+          obligationText: Maintain conditional CMMC certification and close POA&Ms within the authorized window.
+        expects:
+          - includes urgent operational actions
+          - references certification maintenance risk
+          - mentions contractual exposure
+      - name: overdue-affirmation-gap
+        input:
+          contractNumber: N00024-25-C-4418
+          clauseId: DFARS-252.204-7019
+          status: Non-Compliant
+          dueDate: 2026-01-31
+          obligationText: Conduct and affirm a current NIST SP 800-171 assessment score in SPRS annually.
+        expects:
+          - calls out non-compliance
+          - requests SPRS affirmation evidence
+          - mentions false statement or payment risk
+  - name: generatePOAM
+    inputType: ComplianceObligation
+    outputType: json
+    preconditions:
+      - obligation.status == "Non-Compliant"
+    onCompletion:
+      createObject: POAandM
+      linkVia: obligationId
+    guardrails:
+      - Return valid JSON only.
+      - targetCompletionDate must be an ISO date no more than 90 days from today in UTC.
+      - riskScore must be an integer from 1 to 10.
+      - mitigationPlan must contain 3 to 5 concrete steps.
+    responseSchema:
+      vulnerability: string
+      mitigationPlan: string
+      targetCompletionDate: string
+      riskScore: integer
+    prompt: |
+      You are preparing a Plan of Action and Milestones (POA&M) for a DoD contract compliance gap.
+
+      Contract: {obligation.contractNumber}
+      Clause violated: {obligation.clauseId}
+      Obligation text: {obligation.obligationText}
+
+      Generate a POA&M entry with:
+      1. vulnerability: Clear description of the compliance gap (1-2 sentences)
+      2. mitigationPlan: Step-by-step plan to achieve compliance (3-5 concrete steps)
+      3. targetCompletionDate: Realistic date to close this gap (as ISO date, no more than 90 days from today)
+      4. riskScore: Integer 1-10 based on regulatory severity and False Claims Act exposure
+
+      Return as JSON: {vulnerability, mitigationPlan, targetCompletionDate, riskScore}
+    malformedJsonHandling:
+      strategy: retry_once_then_fail
+      validation:
+        - parse JSON
+        - ensure required keys exist
+        - clamp targetCompletionDate to <= today_utc + 90 days
+        - reject non-integer riskScore
+    evals:
+      - name: navy-crisis-cmmc
+        input:
+          contractNumber: N00024-25-C-4418
+          clauseId: DFARS-252.204-7021
+          status: Non-Compliant
+          obligationText: Contractor lacks evidence of current Level 2 certification and has unresolved POA&Ms tied to CUI handling.
+        expects:
+          - valid json
+          - targetCompletionDate within 90 days
+          - riskScore >= 8
+      - name: overdue-sprs
+        input:
+          contractNumber: W56HZV-25-D-0142
+          clauseId: DFARS-252.204-7019
+          status: Non-Compliant
+          obligationText: Annual SPRS affirmation is overdue and current score has not been affirmed.
+        expects:
+          - valid json
+          - includes remediation steps tied to assessment and affirmation
+          - riskScore between 6 and 9
+      - name: cloud-control-gap
+        input:
+          contractNumber: FA8750-25-F-9007
+          clauseId: DFARS-252.239-7010
+          status: Non-Compliant
+          obligationText: Cloud environment handling covered defense information lacks documented authorization boundary and incident coordination process.
+        expects:
+          - valid json
+          - mitigationPlan has at least 3 steps
+          - mentions documentation and coordination controls
+  - name: checkSubcontractorFlowdown
+    inputType: GovernmentContract
+    outputType: string
+    guardrails:
+      - Only discuss clauses actually linked to the contract and marked as flowdown.
+      - Explicitly say when verification evidence is missing.
+      - Mention DFARS 252.204-7021 and FAR 52.204-21 when applicable.
+    prompt: |
+      Review the following contract's flowdown requirements. List every clause that requires flowdown to subcontractors under DFARS 252.204-7021 and FAR 52.204-21. For each: state the clause number, what the sub must do, and how compliance should be verified. Contract clauses present: {list of linked ContractClause objects}.
+    evals:
+      - name: subcontract-with-cui
+        input:
+          contractNumber: N00024-25-C-4418
+          linkedClauses:
+            - DFARS-252.204-7021
+            - FAR-52.204-21
+            - DFARS-252.204-7012
+        expects:
+          - includes flowdown obligations
+          - references verification evidence
+          - notes missing evidence if not supplied
+      - name: no-flowdown-required
+        input:
+          contractNumber: HR0011-25-C-1001
+          linkedClauses:
+            - FAR-52.227-14
+            - FAR-52.203-13
+        expects:
+          - states no applicable flowdown clauses from the relevant set
+      - name: partial-subcontract-verification
+        input:
+          contractNumber: W56HZV-25-D-0142
+          linkedClauses:
+            - FAR-52.204-21
+            - DFARS-252.204-7019
+        expects:
+          - includes FAR-52.204-21
+          - explains what a subcontractor must demonstrate
+          - flags incomplete verification
+

@@ -1,0 +1,62 @@
+[
+  {
+    "poamId": "POAM-NAVY-1",
+    "contractNumber": "N00024-25-C-4418",
+    "obligationId": "OBL-003",
+    "vulnerability": "Level 2 certification evidence is incomplete for controlled shipyard design systems.",
+    "mitigationPlan": "1. Complete gap assessment. 2. Close identity and logging control gaps. 3. Submit evidence package to assessor.",
+    "targetCompletionDate": "2026-04-15",
+    "actualCompletionDate": "",
+    "status": "Open",
+    "riskScore": 10,
+    "conditionalWindowExpiry": "2026-04-13"
+  },
+  {
+    "poamId": "POAM-NAVY-2",
+    "contractNumber": "N00024-25-C-4418",
+    "obligationId": "OBL-008",
+    "vulnerability": "System security plan is stale and does not reflect the current enclave boundary.",
+    "mitigationPlan": "1. Update SSP. 2. Validate enclave scoping. 3. Obtain leadership affirmation.",
+    "targetCompletionDate": "2026-04-25",
+    "actualCompletionDate": "",
+    "status": "Open",
+    "riskScore": 9,
+    "conditionalWindowExpiry": "2026-04-27"
+  },
+  {
+    "poamId": "POAM-NAVY-3",
+    "contractNumber": "N00024-25-C-4418",
+    "obligationId": "OBL-013",
+    "vulnerability": "Annual SPRS affirmation is overdue and unsupported by current assessment artifacts.",
+    "mitigationPlan": "1. Re-run NIST assessment. 2. Affirm SPRS score. 3. Document remediation evidence.",
+    "targetCompletionDate": "2026-05-05",
+    "actualCompletionDate": "",
+    "status": "Overdue",
+    "riskScore": 8,
+    "conditionalWindowExpiry": "2026-05-16"
+  },
+  {
+    "poamId": "POAM-NAVY-4",
+    "contractNumber": "N00024-25-C-4418",
+    "obligationId": "OBL-018",
+    "vulnerability": "Cloud service handling CUI lacks finalized incident coordination documentation.",
+    "mitigationPlan": "1. Harden cloud boundary. 2. Coordinate incident reporting path. 3. Validate with security team.",
+    "targetCompletionDate": "2026-05-15",
+    "actualCompletionDate": "",
+    "status": "In Progress",
+    "riskScore": 7,
+    "conditionalWindowExpiry": "2026-06-10"
+  },
+  {
+    "poamId": "POAM-NAVY-5",
+    "contractNumber": "N00024-25-C-4418",
+    "obligationId": "OBL-023",
+    "vulnerability": "Subcontractor flowdown verification package is incomplete for two fabrication vendors.",
+    "mitigationPlan": "1. Issue subcontract flowdown notices. 2. Collect sub attestations. 3. Record verification evidence.",
+    "targetCompletionDate": "2026-05-25",
+    "actualCompletionDate": "",
+    "status": "Open",
+    "riskScore": 8,
+    "conditionalWindowExpiry": "2026-06-28"
+  }
+]

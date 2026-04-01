@@ -1,0 +1,98 @@
+objectTypes:
+  - name: GovernmentContract
+    primaryKey: contractNumber
+    properties:
+      - { name: contractNumber, type: string }
+      - { name: contractingAgency, type: string }
+      - { name: contractTitle, type: string }
+      - { name: contractType, type: string, enum: [Prime, Subcontract, IDIQ, BPA] }
+      - { name: primeContractor, type: string }
+      - { name: contractValue, type: double }
+      - { name: popStart, type: date }
+      - { name: popEnd, type: date }
+      - { name: cmmcLevelRequired, type: integer }
+      - { name: cmmcCurrentStatus, type: string, enum: [Not Started, Conditional, Final, Expired] }
+      - { name: sprsScore, type: integer }
+      - { name: lastSprsAffirmationDate, type: date }
+      - { name: nextAffirmationDue, type: date, derived: true }
+      - { name: cuiPresent, type: boolean }
+      - { name: fciPresent, type: boolean }
+      - { name: contractDocumentRid, type: string }
+      - { name: overallComplianceScore, type: integer, derived: true }
+      - { name: status, type: string, enum: [Active, Expired, Pending Award, Suspended] }
+  - name: ContractClause
+    primaryKey: clauseId
+    properties:
+      - { name: clauseId, type: string }
+      - { name: clauseNumber, type: string }
+      - { name: clauseFamily, type: string, enum: [FAR, DFARS, CMMC] }
+      - { name: clauseTitle, type: string }
+      - { name: obligationSummary, type: string }
+      - { name: evidenceRequired, type: string }
+      - { name: renewalFrequency, type: string, enum: [Annual, One-time, Continuous, Per-contract] }
+      - { name: isFlowDown, type: boolean }
+      - { name: riskLevel, type: string, enum: [Critical, High, Medium, Low] }
+  - name: ComplianceObligation
+    primaryKey: obligationId
+    properties:
+      - { name: obligationId, type: string }
+      - { name: contractNumber, type: string }
+      - { name: clauseId, type: string }
+      - { name: obligationText, type: string }
+      - { name: dueDate, type: date }
+      - { name: status, type: string, enum: [Compliant, At Risk, Non-Compliant, Pending Review] }
+      - { name: evidenceFileRid, type: string }
+      - { name: assignedOwner, type: string }
+      - { name: lastReviewedDate, type: date }
+      - { name: notes, type: string }
+  - name: POAandM
+    primaryKey: poamId
+    properties:
+      - { name: poamId, type: string }
+      - { name: contractNumber, type: string }
+      - { name: obligationId, type: string }
+      - { name: vulnerability, type: string }
+      - { name: mitigationPlan, type: string }
+      - { name: targetCompletionDate, type: date }
+      - { name: actualCompletionDate, type: date }
+      - { name: status, type: string, enum: [Open, In Progress, Closed, Overdue] }
+      - { name: riskScore, type: integer }
+      - { name: conditionalWindowExpiry, type: date }
+  - name: SubcontractorFlowdown
+    primaryKey: flowdownId
+    properties:
+      - { name: flowdownId, type: string }
+      - { name: contractNumber, type: string }
+      - { name: subcontractorName, type: string }
+      - { name: subcontractorSAMUEI, type: string }
+      - { name: cmmcLevelRequired, type: integer }
+      - { name: flowdownClauses, type: string }
+      - { name: verificationStatus, type: string, enum: [Verified, Pending, Failed, Not Required] }
+      - { name: lastVerificationDate, type: date }
+links:
+  - name: GovernmentContractToComplianceObligation
+    from: GovernmentContract
+    to: ComplianceObligation
+    cardinality: one-to-many
+    via: contractNumber
+  - name: GovernmentContractToPOAandM
+    from: GovernmentContract
+    to: POAandM
+    cardinality: one-to-many
+    via: contractNumber
+  - name: GovernmentContractToSubcontractorFlowdown
+    from: GovernmentContract
+    to: SubcontractorFlowdown
+    cardinality: one-to-many
+    via: contractNumber
+  - name: ComplianceObligationToContractClause
+    from: ComplianceObligation
+    to: ContractClause
+    cardinality: many-to-one
+    via: clauseId
+  - name: ComplianceObligationToPOAandM
+    from: ComplianceObligation
+    to: POAandM
+    cardinality: one-to-one
+    via: obligationId
+

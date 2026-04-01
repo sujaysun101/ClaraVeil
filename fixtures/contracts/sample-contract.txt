@@ -1,0 +1,11 @@
+SECTION H - SPECIAL CONTRACT REQUIREMENTS
+
+FAR 52.204-21 BASIC SAFEGUARDING OF COVERED CONTRACTOR INFORMATION SYSTEMS
+The Contractor shall apply the basic safeguarding requirements and procedures in this clause to covered contractor information systems and flow the substance of this clause to subcontractors when covered contractor information resides in or transits through their information systems.
+
+DFARS 252.204-7021 CYBERSECURITY MATURITY MODEL CERTIFICATION REQUIREMENTS
+The Contractor shall have the required CMMC level at time of award and maintain the required CMMC level for the duration of the contract. The Contractor shall ensure applicable subcontractors comply with the cybersecurity requirements that are required to support this contract.
+
+DFARS 252.204-7019 NOTICE OF NIST SP 800-171 DOD ASSESSMENT REQUIREMENTS
+The Offeror shall have a current assessment posted in SPRS and shall update the score annually or when there is a major change to the system environment.
+
