@@ -4,6 +4,7 @@ A Python project driven by fixtures, with small tools that check consent record 
 
 ## What it does
 - tools/consent_expiry.py checks consent records and reports which ones are expired or close to expiring
+- tools/dsr_sla.py tracks GDPR Art. 15/20 30-day (and 60-day extended) DSR deadlines and flags overdue/escalate items
 - tools/export_check.py checks an export package and reports which required sections are missing
 - tools/reminders.py supports the same record checks
 - Fixtures under fixtures/ drive the checks and the tests
