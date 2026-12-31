@@ -25,3 +25,9 @@ Generate the sample fixture data:
 ```sh
 python scripts/seed_data.py --output-dir fixtures/generated
 ```
+
+Run the utility test suite (including `tools/reminders.py` overdue filtering and negative lead-day guards):
+
+```sh
+python3 -B -m unittest discover -s tests
+```
